@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://b3rknwxufi6gp"]
+[gd_scene format=3 uid="uid://b3rknwxufi6gp"]
 
 [ext_resource type="Script" uid="uid://g5npuov8hqcg" path="res://Controller/controller.gd" id="1_neay5"]
 
@@ -6,14 +6,22 @@
 radius = 0.3
 height = 1.8
 
-[node name="Controller" type="CharacterBody3D"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jfw8f"]
+radius = 0.3
+height = 1.8
+
+[node name="Controller" type="CharacterBody3D" unique_id=1167038882]
 script = ExtResource("1_neay5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=432815786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_ckj42")
 
-[node name="CameraPivot" type="Node3D" parent="."]
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1246296481]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
-[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=73988442]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1976887119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_jfw8f")
